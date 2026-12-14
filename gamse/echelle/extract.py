@@ -677,9 +677,9 @@ def extract_aperset_optimal(data, mask, background, apertureset,
 
         flux_sum_lst[aper] = flux_sum
         flux_opt_lst[aper] = flux_opt
-        back_sum_lst[aper] = flux_err
-        back_opt_lst[aper] = back_sum
-        flux_err_lst[aper] = back_opt
+        flux_err_lst[aper] = flux_err
+        back_sum_lst[aper] = back_sum
+        back_opt_lst[aper] = back_opt
 
         if False:
         #mode=='debug':
