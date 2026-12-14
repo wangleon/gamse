@@ -477,6 +477,16 @@ def find_local_peak(flux, x, width, funcname, figname=None):
     ydata = flux[i1:i2]
     ndata = xdata.size
 
+    # block NaN flux values
+    m = ~np.isnan(ydata)  # mark not NaN values
+    if m.sum() < 4:
+        # not enough points
+        return None
+
+    xdata = xdata[m]
+    ydata = ydata[m]
+    ndata = xdata.size
+
     # determine the initial parameters
     if funcname == 'gaussian':
         p0 = [ydata.max()-ydata.min(), imax, 3., ydata.min()]
@@ -500,7 +510,7 @@ def find_local_peak(flux, x, width, funcname, figname=None):
     p1 = fitresult.x
     res = fitresult.fun
 
-    if ndata - npara - 1 == 0:
+    if ndata - npara - 1 <= 0:
         return None
 
     std = math.sqrt((res**2).sum()/(ndata-npara-1))
@@ -1675,7 +1685,8 @@ def get_calib_from_header(header):
         tuple: A tuple containing calib results.
     """
 
-    prefix = 'HIERARCH GAMSE WLCALIB '
+    #prefix = 'HIERARCH GAMSE WLCALIB '
+    prefix = 'HIERARCH REDUCTION WLCALIB '
 
     xorder = header[prefix+'XORDER']
     yorder = header[prefix+'YORDER']
